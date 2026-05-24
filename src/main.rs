@@ -2,6 +2,7 @@ use gpui::*;
 use gpui_component::{
     Root,
     select::{SearchableVec, Select, SelectState},
+    v_flex,
 };
 
 pub struct HelloWorld;
@@ -18,9 +19,17 @@ impl Render for HelloWorld {
 
         let state = cx.new(|cx| SelectState::new(languages, None, window, cx));
 
-        Select::new(&state)
-            .placeholder("Select event...")
-            .title_prefix("Language: ")
+        v_flex()
+            .p_5()
+            .gap_2()
+            .size_full()
+            .items_center()
+            .justify_center()
+            .child(
+                Select::new(&state)
+                    .placeholder("Select event...")
+                    .title_prefix("Language: "),
+            )
     }
 }
 
